@@ -2,53 +2,64 @@
 
 @theme {
   --font-sans: var(--fuente), ui-sans-serif, system-ui, sans-serif;
-  --color-tinta: #1c1a30;
-  --color-suave: #5d5a72;
-  --color-linea: #dedde6;
-  --color-nube: #f3f3f7;
-  --color-mostaza: #f5bd3f;
-  --color-cobalto: #1f3fae;
-  --color-tomate: #d8412a;
+  --color-azul: #0171dc;
+  --color-marino: #04285a;
+  --color-sol: #ffc220;
+  --color-tinta: #14233a;
+  --color-suave: #536178;
+  --color-linea: #dbe3ee;
+  --color-hielo: #f1f6fc;
 }
 
-html { scroll-behavior: smooth; background: #fff; color: var(--color-tinta); scroll-padding-top: 5.5rem; }
+html { background: #fff; color: var(--color-tinta); }
 body { font-family: var(--font-sans); overflow-x: clip; }
-:focus-visible { outline: 3px solid var(--color-cobalto); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-sol); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-marino); }
 button:not(:disabled), select { cursor: pointer; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
 @utility boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-  min-height: 3.25rem; padding: 0 1.6rem; border-radius: 99px;
-  background: var(--color-tinta); color: #fff; font-weight: 600;
-  transition: background 0.2s, translate 0.2s;
-  &:hover { background: var(--color-cobalto); }
+  min-height: 3rem; padding: 0 1.5rem; border-radius: 99px; font-weight: 700;
+  background: var(--color-azul); color: #fff; transition: background 0.2s, translate 0.15s;
+  &:hover { background: var(--color-marino); }
   &:active { translate: 0 2px; }
 }
 @utility campo {
-  width: 100%; min-height: 3.1rem; padding: 0.7rem 1rem; border-radius: 0.9rem;
-  border: 1.5px solid var(--color-linea); background: #fff;
-  &:focus { border-color: var(--color-cobalto); outline: none; box-shadow: 0 0 0 3px rgb(31 63 174 / 0.18); }
+  width: 100%; min-height: 3rem; padding: 0.7rem 1rem; border-radius: 0.8rem; background: #fff;
+  border: 1.5px solid #8797ae;
+  &:focus { border-color: var(--color-azul); outline: none; box-shadow: 0 0 0 3px rgb(1 113 220 / 0.22); }
 }
+@utility sin-barra { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
-dialog.cajon { margin: 0 0 0 auto; width: min(30rem, 100vw); max-width: none; height: 100dvh; max-height: none; background: #fff; color: inherit; overscroll-behavior: contain; }
-dialog.cajon::backdrop { background: rgb(28 26 48 / 0.55); }
+/* Las fotos traen fondo blanco: al multiplicar se funden con la tarjeta. */
+.recorte { mix-blend-mode: multiply; }
+
+dialog.ventana { margin: auto; width: min(46rem, calc(100vw - 1.5rem)); max-width: none; height: min(48rem, calc(100dvh - 1.5rem)); max-height: none; border-radius: 1.75rem; background: #fff; color: inherit; overflow: hidden; }
+dialog.ventana::backdrop { background: rgb(4 40 90 / 0.6); }
+
+/* Cuadrícula de departamentos, la misma idea de la portada original. */
+.depas { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; grid-auto-rows: 10.5rem; grid-auto-flow: dense; }
+.depas > .ancha { grid-column: span 2; }
+@media (min-width: 900px) {
+  .depas { gap: 1rem; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 13.5rem; }
+  .depas > .alta { grid-row: span 2; }
+}
+.depa img { object-position: var(--foco, center); }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog.cajon[open] { animation: entra 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  dialog.cajon[open]::backdrop { animation: aclara 0.3s; }
-  @keyframes entra { from { transform: translateX(100%); } }
+  dialog.ventana[open] { animation: abre 0.35s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  dialog.ventana[open]::backdrop { animation: aclara 0.25s; }
+  @keyframes abre { from { opacity: 0; transform: translateY(40px) scale(0.96); } }
   @keyframes aclara { from { opacity: 0; } }
-  .late { animation: late 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
-  @keyframes late { from { transform: scale(0.5); } }
-  .sube { animation: sube 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
-  @keyframes sube { from { opacity: 0; transform: translateY(26px); } }
-  .pieza { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .ficha:hover .pieza { scale: 1.07; rotate: -2deg; }
+  .late { animation: late 0.4s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  @keyframes late { from { transform: scale(0.55); } }
+  .depa img { transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .depa:hover img { scale: 1.06; }
+  .ficha .foto { transition: scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ficha:hover .foto { scale: 1.06; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }

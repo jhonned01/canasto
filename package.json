@@ -1,19 +1,17 @@
 {
-  "name": "loza",
+  "name": "canasto",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "fotos": "node scripts/fotos.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.188.0",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
@@ -21,8 +19,6 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "*",
-    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.3",

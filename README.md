@@ -1,19 +1,18 @@
-# Loza
+# Canasto
 
-Mini tienda de cerámica: giras cada pieza en 3D, escoges el esmalte y el pedido sale escrito para WhatsApp.
-En línea en [loza.jhonned01.dev](https://loza.jhonned01.dev).
+Mini tienda en línea con nueve departamentos. En línea en [canasto.jhonned01.dev](https://canasto.jhonned01.dev).
 
-Es una tienda de muestra: las piezas son inventadas y no se cobra ni se envía nada.
+Es una tienda de muestra: no cobra ni envía nada. Los productos, sus fotos y sus marcas son de sus dueños y están solo como ejemplo.
 
-Nació como una práctica de rutas paralelas e interceptadas de Next.js (la versión original, CopyWalmart, está en el historial). Esa idea sigue aquí: el carrito abre como ventana lateral desde la tienda (`app/@modal/(.)carrito`) y como página completa con enlace directo (`app/carrito`).
+Es el rediseño de una de mis primeras prácticas con Next.js, un clon de Walmart que leía los productos en vivo (la versión original está en el historial). Conserva sus departamentos, sus fotos, el buscador, la ficha con especificaciones y la canasta en ventana.
 
 ## Cómo está hecha
 
-- Next.js 16, React 19, Tailwind 4, Three.js y Zustand. Todas las páginas son estáticas.
-- `lib/pieza.ts`: las piezas se modelan por código. Un perfil gira como en el torno; el esmalte, las motas y el barro crudo se dibujan en un lienzo.
-- `lib/escena.ts`: luz, sombra y cámara. Solo dibuja cuando algo se mueve; sin tarjeta gráfica queda la foto.
-- `lib/productos.ts`: catálogo, precios y envío.
-- `npm run fotos`: vuelve a tomar las fotos del catálogo desde los modelos (necesita Playwright y ffmpeg).
+- Next.js 16, React 19, Tailwind 4 y Zustand. Todas las páginas son estáticas.
+- `lib/productos.json`: 54 productos guardados en el proyecto, sin servicios de pago.
+- `lib/productos.ts`: buscador sin tildes, por marca, por departamento y también en inglés.
+- `app/@modal/(.)canasta`: la canasta abre como ventana desde la tienda y como página con enlace directo.
+- La canasta y los favoritos quedan en el navegador. El pedido sale escrito para WhatsApp.
 
 ## Desarrollo
 

@@ -5,7 +5,7 @@ En línea en [loza.jhonned01.dev](https://loza.jhonned01.dev).
 
 Es una tienda de muestra: las piezas son inventadas y no se cobra ni se envía nada.
 
-Nació como una práctica de rutas paralelas e interceptadas de Next.js (la versión original está en el historial). Esa idea sigue aquí: el carrito abre como ventana lateral desde la tienda (`app/@modal/(.)carrito`) y como página completa con enlace directo (`app/carrito`).
+Nació como una práctica de rutas paralelas e interceptadas de Next.js (la versión original, CopyWalmart, está en el historial). Esa idea sigue aquí: el carrito abre como ventana lateral desde la tienda (`app/@modal/(.)carrito`) y como página completa con enlace directo (`app/carrito`).
 
 ## Cómo está hecha
 

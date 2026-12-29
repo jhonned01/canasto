@@ -1,82 +1,54 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer components {
-  .grid-option {
-    @apply rounded-md p-5 h-full col-span-1 hover:opacity-75 border-white border-2 hover:border-walmart;
-  }
+@theme {
+  --font-sans: var(--fuente), ui-sans-serif, system-ui, sans-serif;
+  --color-tinta: #1c1a30;
+  --color-suave: #5d5a72;
+  --color-linea: #dedde6;
+  --color-nube: #f3f3f7;
+  --color-mostaza: #f5bd3f;
+  --color-cobalto: #1f3fae;
+  --color-tomate: #d8412a;
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+html { scroll-behavior: smooth; background: #fff; color: var(--color-tinta); scroll-padding-top: 5.5rem; }
+body { font-family: var(--font-sans); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-cobalto); outline-offset: 3px; }
+button:not(:disabled), select { cursor: pointer; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-  }
+@utility boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0 1.6rem; border-radius: 99px;
+  background: var(--color-tinta); color: #fff; font-weight: 600;
+  transition: background 0.2s, translate 0.2s;
+  &:hover { background: var(--color-cobalto); }
+  &:active { translate: 0 2px; }
+}
+@utility campo {
+  width: 100%; min-height: 3.1rem; padding: 0.7rem 1rem; border-radius: 0.9rem;
+  border: 1.5px solid var(--color-linea); background: #fff;
+  &:focus { border-color: var(--color-cobalto); outline: none; box-shadow: 0 0 0 3px rgb(31 63 174 / 0.18); }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+dialog.cajon { margin: 0 0 0 auto; width: min(30rem, 100vw); max-width: none; height: 100dvh; max-height: none; background: #fff; color: inherit; overscroll-behavior: contain; }
+dialog.cajon::backdrop { background: rgb(28 26 48 / 0.55); }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cajon[open] { animation: entra 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  dialog.cajon[open]::backdrop { animation: aclara 0.3s; }
+  @keyframes entra { from { transform: translateX(100%); } }
+  @keyframes aclara { from { opacity: 0; } }
+  .late { animation: late 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  @keyframes late { from { transform: scale(0.5); } }
+  .sube { animation: sube 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
+  @keyframes sube { from { opacity: 0; transform: translateY(26px); } }
+  .pieza { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ficha:hover .pieza { scale: 1.07; rotate: -2deg; }
 }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }

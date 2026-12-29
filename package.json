@@ -1,36 +1,31 @@
 {
-  "name": "walmart-clone",
-  "version": "0.1.0",
+  "name": "loza",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint",
+    "fotos": "node scripts/fotos.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.0.5",
-    "@radix-ui/react-slot": "1.0.2",
-    "class-variance-authority": "0.7.0",
-    "clsx": "2.1.0",
-    "embla-carousel-react": "^8.0.0-rc23",
-    "lucide-react": "0.331.0",
-    "next": "14.1.0",
-    "react": "18",
-    "react-dom": "18",
-    "tailwind-merge": "2.2.1",
-    "tailwindcss-animate": "1.0.7",
-    "zustand": "^4.5.1"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
-    "@types/node": "20",
-    "@types/react": "18",
-    "@types/react-dom": "18",
-    "autoprefixer": "10.0.1",
-    "eslint": "8",
-    "eslint-config-next": "14.1.0",
-    "postcss": "8",
-    "tailwindcss": "3.3.0",
-    "typescript": "5"
+    "@tailwindcss/turbopack": "^4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "*",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
   }
 }
